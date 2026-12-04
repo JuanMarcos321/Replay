@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://u2leoc06v2ia"]
+
+[ext_resource type="PackedScene" uid="uid://imlvvi6xln6" path="res://Scenes/Game/Game.tscn" id="1_7wpj4"]
+[ext_resource type="Shader" uid="uid://ccr1724cqpc18" path="res://Shaders/CRT.gdshader" id="2_cn1dc"]
+[ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="3_8pkfb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wpj4"]
+shader = ExtResource("2_cn1dc")
+shader_parameter/roll_strength = 0.03
+shader_parameter/grain_strength = 0.070000003325
+shader_parameter/grain_size = 2.0
+shader_parameter/grain_fps = 24.0000010925
+shader_parameter/grain_color = 0.1
+shader_parameter/grain_midtone_bias = 0.6
+shader_parameter/aberration_px = 0
+shader_parameter/vignette = 0.9
+shader_parameter/noise_strength = 0.0
+shader_parameter/flicker = 0.010000000475
+shader_parameter/tint = Color(1.05, 0.9547726, 1.0112691, 1)
+shader_parameter/contrast = 1.00000002375
+shader_parameter/glow_enabled = true
+shader_parameter/glow_intensity = 0.5
+shader_parameter/glow_threshold = 0.45
+shader_parameter/glow_soft_knee = 0.2
+shader_parameter/glow_radius = 12.0
+shader_parameter/glow_falloff = 1.8
+shader_parameter/glow_saturation = 1.1
+shader_parameter/glow_tint = Color(1, 1, 1, 1)
+
+[node name="Main" type="Node" unique_id=1231942823]
+
+[node name="Game" parent="." unique_id=1653400407 instance=ExtResource("1_7wpj4")]
+
+[node name="Shader" type="CanvasLayer" parent="." unique_id=323701825]
+
+[node name="ColorRect" type="ColorRect" parent="Shader" unique_id=1844450050]
+material = SubResource("ShaderMaterial_7wpj4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Shader" unique_id=1090786690]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_8pkfb")
+expand_mode = 1

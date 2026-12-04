@@ -11,13 +11,28 @@ config_version=5
 [application]
 
 config/name="Replay"
+run/main_scene="uid://u2leoc06v2ia"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://boupib3s2fcui"
 
 [display]
 
+window/size/viewport_width=480
+window/size/viewport_height=270
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
+
+[file_customization]
+
+folder_colors={
+"res://Assets/": "red",
+"res://Globals/": "purple",
+"res://Scenes/": "yellow",
+"res://Shaders/": "blue",
+"res://Translations/": "green"
+}
 
 [physics]
 
@@ -25,5 +40,7 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0.12225223, 0.12225223, 0.12225223, 1)

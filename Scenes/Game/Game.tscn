@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://imlvvi6xln6"]
+
+[ext_resource type="PackedScene" uid="uid://ce5huobnmxbep" path="res://Scenes/Maze/Maze.tscn" id="1_rdw05"]
+[ext_resource type="Texture2D" uid="uid://doncpqg4j5o50" path="res://Assets/Sprites/GreenTiles32x.png" id="2_xbxml"]
+[ext_resource type="Texture2D" uid="uid://d07j7aknawp1m" path="res://Assets/Sprites/Tiles32x-export.png" id="3_ln2h6"]
+
+[node name="Game" type="Node2D" unique_id=1653400407]
+
+[node name="Maze" parent="." unique_id=975923681 instance=ExtResource("1_rdw05")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1401987680]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600554215]
+position = Vector2(28, -183)
+texture = ExtResource("2_xbxml")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1799643360]
+position = Vector2(713, 302)
+texture = ExtResource("2_xbxml")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1628997207]
+position = Vector2(-258, -177)
+texture = ExtResource("3_ln2h6")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=631070287]
+position = Vector2(-27, -42)
+texture = ExtResource("3_ln2h6")
