@@ -11,17 +11,11 @@
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1401987680]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600554215]
-position = Vector2(28, -183)
+position = Vector2(123, -72)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_xbxml")
-
-[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1799643360]
-position = Vector2(713, 302)
-texture = ExtResource("2_xbxml")
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1628997207]
-position = Vector2(-258, -177)
-texture = ExtResource("3_ln2h6")
 
 [node name="Sprite2D4" type="Sprite2D" parent="." unique_id=631070287]
-position = Vector2(-27, -42)
+position = Vector2(-116, -68)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_ln2h6")

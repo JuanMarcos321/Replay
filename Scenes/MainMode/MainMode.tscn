@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://imlvvi6xln6" path="res://Scenes/Game/Game.tscn" id="1_7wpj4"]
 [ext_resource type="Shader" uid="uid://ccr1724cqpc18" path="res://Shaders/CRT.gdshader" id="2_cn1dc"]
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="3_8pkfb"]
+[ext_resource type="PackedScene" uid="uid://ccxwhh7mwyteu" path="res://Scenes/Cursor/Cursor.tscn" id="4_rqcyw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7wpj4"]
 shader = ExtResource("2_cn1dc")
@@ -16,7 +17,7 @@ shader_parameter/aberration_px = 0
 shader_parameter/vignette = 0.9
 shader_parameter/noise_strength = 0.0
 shader_parameter/flicker = 0.010000000475
-shader_parameter/tint = Color(1.05, 0.9547726, 1.0112691, 1)
+shader_parameter/tint = Color(0.95, 1, 1.05, 1)
 shader_parameter/contrast = 1.00000002375
 shader_parameter/glow_enabled = true
 shader_parameter/glow_intensity = 0.5
@@ -43,6 +44,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Shader" unique_id=1090786690]
+modulate = Color(1, 1, 1, 0.6784314)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -51,3 +53,5 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("3_8pkfb")
 expand_mode = 1
+
+[node name="Cursor" parent="." unique_id=1182734090 instance=ExtResource("4_rqcyw")]
