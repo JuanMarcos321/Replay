@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://ccr1724cqpc18" path="res://Shaders/CRT.gdshader" id="2_cn1dc"]
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="3_8pkfb"]
 [ext_resource type="PackedScene" uid="uid://ccxwhh7mwyteu" path="res://Scenes/Cursor/Cursor.tscn" id="4_rqcyw"]
+[ext_resource type="Shader" path="res://Shaders/DeathGlitch.gdshader" id="5_glitc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7wpj4"]
 shader = ExtResource("2_cn1dc")
@@ -28,11 +29,28 @@ shader_parameter/glow_falloff = 1.8
 shader_parameter/glow_saturation = 1.1
 shader_parameter/glow_tint = Color(1, 1, 1, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glitc"]
+shader = ExtResource("5_glitc")
+shader_parameter/death_intensity = 0.0
+
 [node name="Main" type="Node" unique_id=1231942823]
 
 [node name="Game" parent="." unique_id=1653400407 instance=ExtResource("1_7wpj4")]
 
+[node name="Glitch" type="CanvasLayer" parent="." unique_id=1085734127]
+layer = 1
+
+[node name="DeathGlitch" type="ColorRect" parent="Glitch" unique_id=1946398153]
+material = SubResource("ShaderMaterial_glitc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="Shader" type="CanvasLayer" parent="." unique_id=323701825]
+layer = 2
 
 [node name="ColorRect" type="ColorRect" parent="Shader" unique_id=1844450050]
 material = SubResource("ShaderMaterial_7wpj4")
@@ -53,5 +71,14 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("3_8pkfb")
 expand_mode = 1
+
+[node name="Flash" type="ColorRect" parent="Shader" unique_id=1540355077]
+color = Color(1, 0.1, 0.1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Cursor" parent="." unique_id=1182734090 instance=ExtResource("4_rqcyw")]

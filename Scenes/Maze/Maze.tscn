@@ -1,3 +1,40 @@
-[gd_scene format=3 uid="uid://ce5huobnmxbep"]
+[gd_scene load_steps=8 format=3 uid="uid://ce5huobnmxbep"]
 
-[node name="Maze" type="Node2D" unique_id=975923681]
+[ext_resource type="Script" path="res://Scenes/ProceduralGenerationSystem/PathGenerator.gd" id="1_pgen"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/StartButtonNormal-export.png" id="2_start"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/StartButtonHover.png" id="3_start_hover"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/EndButtonNormal.png" id="4_end"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/EndButtonHoverl.png" id="5_end_hover"]
+[ext_resource type="Script" path="res://Scenes/ProceduralGenerationSystem/BotonMundo.gd" id="6_boton"]
+[ext_resource type="Script" path="res://Scenes/ProceduralGenerationSystem/MazeGameplay.gd" id="7_gameplay"]
+
+[node name="Maze" type="Node2D"]
+script = ExtResource("1_pgen")
+
+[node name="Caminos" type="TileMapLayer" parent="."]
+
+[node name="Inicio" type="Sprite2D" parent="."]
+position = Vector2(16, 16)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_start")
+script = ExtResource("6_boton")
+textura_hover = ExtResource("3_start_hover")
+
+[node name="Fondo" type="ColorRect" parent="Inicio"]
+show_behind_parent = true
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.192157, 1, 0.117647, 1)
+
+[node name="Fin" type="Sprite2D" parent="."]
+position = Vector2(16, 16)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_end")
+script = ExtResource("6_boton")
+textura_hover = ExtResource("5_end_hover")
+
+[node name="Gameplay" type="Node2D" parent="."]
+script = ExtResource("7_gameplay")

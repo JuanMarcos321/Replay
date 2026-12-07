@@ -140,7 +140,9 @@ func _spawn_trail_ghost() -> void:
 	ghost.modulate = Color(1.0, 1.0, 1.0, trail_alpha)
 	add_child(ghost)
 	ghost.top_level = true
-	ghost.global_position = source.global_position
+	# Se copia el transform completo (posición Y escala): la copia tiene que
+	# verse del mismo tamaño que el cursor aunque su padre esté escalado.
+	ghost.global_transform = source.global_transform
 	var tween := ghost.create_tween()
 	tween.tween_property(ghost, "modulate:a", 0.0, trail_lifetime)
 	tween.tween_callback(ghost.queue_free)
