@@ -2,6 +2,8 @@
 
 [ext_resource type="Shader" uid="uid://ccr1724cqpc18" path="res://Shaders/CRT.gdshader" id="1_c7oo3"]
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="2_sg7ab"]
+[ext_resource type="Texture2D" uid="uid://cehrn35ki7hoo" path="res://Assets/Sprites/MainMenuUI.png" id="3_sg7ab"]
+[ext_resource type="PackedScene" uid="uid://ccxwhh7mwyteu" path="res://Scenes/Cursor/Cursor.tscn" id="4_kpx3y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kpx3y"]
 shader = ExtResource("1_c7oo3")
@@ -12,19 +14,24 @@ shader_parameter/grain_fps = 24.0000010925
 shader_parameter/grain_color = 0.1
 shader_parameter/grain_midtone_bias = 0.6
 shader_parameter/aberration_px = 0
-shader_parameter/vignette = 0.9
 shader_parameter/noise_strength = 0.0
-shader_parameter/flicker = 0.010000000475
+shader_parameter/flicker = 0.0050000002375
 shader_parameter/tint = Color(0.95, 1, 1.05, 1)
 shader_parameter/contrast = 1.00000002375
 shader_parameter/glow_enabled = true
 shader_parameter/glow_intensity = 0.5
 shader_parameter/glow_threshold = 0.45
 shader_parameter/glow_soft_knee = 0.2
-shader_parameter/glow_radius = 12.0
+shader_parameter/glow_radius = 100.0
 shader_parameter/glow_falloff = 1.8
 shader_parameter/glow_saturation = 1.1
+shader_parameter/glow_smoothness = 1.0
 shader_parameter/glow_tint = Color(1, 1, 1, 1)
+shader_parameter/vignette_edge = 0.7350000349125
+shader_parameter/vignette_edge_width = 0.1
+shader_parameter/vignette_edge_curve = 0.750000011875
+shader_parameter/vignette_corner = 1.0
+shader_parameter/vignette_corner_curve = 1.80000006175
 
 [node name="MainMenu" type="Node" unique_id=1380898047]
 
@@ -40,7 +47,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Shader" unique_id=1834119102]
-modulate = Color(1, 1, 1, 0.6784314)
+modulate = Color(1, 1, 1, 0.39215687)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -49,3 +56,10 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_sg7ab")
 expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2081709489]
+offset_right = 480.0
+offset_bottom = 270.0
+texture = ExtResource("3_sg7ab")
+
+[node name="Cursor" parent="." unique_id=1182734090 instance=ExtResource("4_kpx3y")]

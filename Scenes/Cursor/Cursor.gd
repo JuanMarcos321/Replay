@@ -36,7 +36,7 @@ const CURSOR_SHAPES := [
 
 ## Deja un rastro de copias del cursor al moverse.
 @export var trail_enabled := true
-## Píxeles que hay que recorrer para dejar una copia nueva del rastro.
+## Píxeles de pantalla que hay que recorrer para dejar una copia nueva del rastro.
 @export var trail_spacing := 9.0
 ## Segundos que tarda una copia del rastro en desvanecerse.
 @export var trail_lifetime := 0.12
@@ -52,7 +52,7 @@ const CURSOR_SHAPES := [
 var _blank_cursor: ImageTexture
 var _blank_cursor_installed := false
 
-## Última posición donde se dejó una copia del rastro.
+## Última posición (en píxeles de pantalla) donde se dejó una copia del rastro.
 var _last_trail_position := Vector2.INF
 
 var is_pressed := false:
@@ -122,10 +122,14 @@ func _screen_to_canvas(screen_position: Vector2) -> Vector2:
 func _update_trail() -> void:
 	if not trail_enabled:
 		return
+	# Se mide en píxeles de pantalla y no del mundo: la cámara del nivel encoge
+	# el mundo, así que en píxeles de mundo el rastro saldría mucho más denso
+	# (una copia por frame) que en escenas sin zoom.
+	var screen_position := get_global_transform_with_canvas().origin
 	if _last_trail_position != Vector2.INF \
-			and global_position.distance_to(_last_trail_position) < trail_spacing:
+			and screen_position.distance_to(_last_trail_position) < trail_spacing:
 		return
-	_last_trail_position = global_position
+	_last_trail_position = screen_position
 	_spawn_trail_ghost()
 
 

@@ -4,7 +4,19 @@
 [ext_resource type="Shader" uid="uid://ccr1724cqpc18" path="res://Shaders/CRT.gdshader" id="2_cn1dc"]
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="3_8pkfb"]
 [ext_resource type="PackedScene" uid="uid://ccxwhh7mwyteu" path="res://Scenes/Cursor/Cursor.tscn" id="4_rqcyw"]
-[ext_resource type="Shader" path="res://Shaders/DeathGlitch.gdshader" id="5_glitc"]
+[ext_resource type="Shader" uid="uid://dwiw310aunp3v" path="res://Shaders/DeathGlitch.gdshader" id="5_glitc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glitc"]
+shader = ExtResource("5_glitc")
+shader_parameter/death_intensity = 0.0
+shader_parameter/shake_intensity = 0.15
+shader_parameter/chroma_strength = 0.08
+shader_parameter/blur_radius = 10.0
+shader_parameter/blur_mix = 0.85
+shader_parameter/grain_strength = 0.6
+shader_parameter/band_shift = 0.25
+shader_parameter/block_probability = 0.7
+shader_parameter/scanline_thickness = 0.25
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7wpj4"]
 shader = ExtResource("2_cn1dc")
@@ -15,7 +27,6 @@ shader_parameter/grain_fps = 24.0000010925
 shader_parameter/grain_color = 0.1
 shader_parameter/grain_midtone_bias = 0.6
 shader_parameter/aberration_px = 0
-shader_parameter/vignette = 0.9
 shader_parameter/noise_strength = 0.0
 shader_parameter/flicker = 0.010000000475
 shader_parameter/tint = Color(0.95, 1, 1.05, 1)
@@ -24,21 +35,22 @@ shader_parameter/glow_enabled = true
 shader_parameter/glow_intensity = 0.5
 shader_parameter/glow_threshold = 0.45
 shader_parameter/glow_soft_knee = 0.2
-shader_parameter/glow_radius = 12.0
+shader_parameter/glow_radius = 100.0
 shader_parameter/glow_falloff = 1.8
 shader_parameter/glow_saturation = 1.1
+shader_parameter/glow_smoothness = 1.0
 shader_parameter/glow_tint = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_glitc"]
-shader = ExtResource("5_glitc")
-shader_parameter/death_intensity = 0.0
+shader_parameter/vignette_edge = 0.735
+shader_parameter/vignette_edge_width = 0.1
+shader_parameter/vignette_edge_curve = 0.75
+shader_parameter/vignette_corner = 1.0
+shader_parameter/vignette_corner_curve = 1.8
 
 [node name="Main" type="Node" unique_id=1231942823]
 
 [node name="Game" parent="." unique_id=1653400407 instance=ExtResource("1_7wpj4")]
 
 [node name="Glitch" type="CanvasLayer" parent="." unique_id=1085734127]
-layer = 1
 
 [node name="DeathGlitch" type="ColorRect" parent="Glitch" unique_id=1946398153]
 material = SubResource("ShaderMaterial_glitc")
@@ -73,12 +85,12 @@ texture = ExtResource("3_8pkfb")
 expand_mode = 1
 
 [node name="Flash" type="ColorRect" parent="Shader" unique_id=1540355077]
-color = Color(1, 0.1, 0.1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+color = Color(1, 0.1, 0.1, 0)
 
 [node name="Cursor" parent="." unique_id=1182734090 instance=ExtResource("4_rqcyw")]
