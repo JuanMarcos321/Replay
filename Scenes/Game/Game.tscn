@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://imlvvi6xln6"]
 
 [ext_resource type="PackedScene" uid="uid://ce5huobnmxbep" path="res://Scenes/Maze/Maze.tscn" id="1_rdw05"]
-[ext_resource type="Texture2D" uid="uid://doncpqg4j5o50" path="res://Assets/Sprites/GreenTiles32x.png" id="2_xbxml"]
+[ext_resource type="Texture2D" uid="uid://c2l1t3hjtp5c4" path="res://Assets/Sprites/WhiteTilesRemake.png" id="2_xbxml"]
 [ext_resource type="Texture2D" uid="uid://d07j7aknawp1m" path="res://Assets/Sprites/Tiles32x-export.png" id="3_ln2h6"]
 
 [node name="Game" type="Node2D" unique_id=1653400407]
