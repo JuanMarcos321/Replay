@@ -29,11 +29,11 @@ uniform float grain_midtone_bias : hint_range(0.0, 1.0) = 0.6;
 group_uniforms Vignette;
 // Marco de bordes (cuadrado y uniforme)
 uniform float vignette_edge : hint_range(0.0, 1.0) = 0.735;
-uniform float vignette_edge_width : hint_range(0.01, 0.5) = 0.10;   // grosor, fracción de la altura
-uniform float vignette_edge_curve : hint_range(0.5, 4.0) = 0.75;     // mayor = más pegado al borde
+uniform float vignette_edge_width : hint_range(0.01, 0.5) = 0.027;   // grosor, fracción de la altura
+uniform float vignette_edge_curve : hint_range(0.5, 4.0) = 0.6;     // mayor = más pegado al borde
 // Oscurecimiento radial (redondea las esquinas)
 uniform float vignette_corner : hint_range(0.0, 1.0) = 1;
-uniform float vignette_corner_curve : hint_range(0.5, 6.0) = 1.8;   // mayor = más concentrado en esquinas
+uniform float vignette_corner_curve : hint_range(0.5, 6.0) = 4.5;   // mayor = más concentrado en esquinas
 group_uniforms;
 
 // Color y efectos

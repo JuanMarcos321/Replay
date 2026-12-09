@@ -43,6 +43,27 @@ const CURSOR_SHAPES := [
 ## Opacidad inicial de cada copia del rastro.
 @export_range(0.0, 1.0) var trail_alpha := 0.35
 
+## Inclina el cursor según su velocidad: más rápido se mueve, más se gira.
+## No hay un ángulo fijo, el giro crece con el movimiento.
+@export var tilt_enabled := true
+## Inclinación en grados por cada [member tilt_full_speed]. No es un tope: si el
+## cursor va al doble de esa velocidad, se inclina el doble.
+@export var tilt_max_degrees := 34.0
+## Velocidad del cursor (píxeles de pantalla por segundo) que da
+## [member tilt_max_degrees] de inclinación. Sirve de escala.
+@export var tilt_full_speed := 900.0
+## Qué tan rápido la inclinación sigue al movimiento del cursor.
+@export var tilt_response := 14.0
+## Suavidad del giro al empezar a moverse. Más bajo = gira más despacio.
+@export var tilt_smoothing := 8.0
+## Cuánto más rápido vuelve el cursor a su ángulo normal que el que tarda en
+## girar. Con 2 el regreso es el doble de rápido que el giro.
+@export var tilt_release_speed := 3.0
+## Cuánto se pasa de largo al volver (0 = nada, 1 = se pasa bastante). El cursor
+## pasa un poco del ángulo normal y luego se devuelve. El rebote crece con la
+## velocidad: si te moviste poco, rebota poco.
+@export_range(0.0, 0.9) var tilt_release_bounce := 0.55
+
 @onready var _normal: Sprite2D = $CursorNormal
 @onready var _pressed: Sprite2D = $CursorPressed
 
@@ -54,6 +75,16 @@ var _blank_cursor_installed := false
 
 ## Última posición (en píxeles de pantalla) donde se dejó una copia del rastro.
 var _last_trail_position := Vector2.INF
+
+## Última posición (en píxeles de pantalla) usada para calcular la velocidad.
+var _last_tilt_position := Vector2.INF
+## Velocidad suavizada del cursor, en píxeles de pantalla por segundo.
+var _smoothed_velocity := Vector2.ZERO
+## Velocidad de giro actual, en radianes por segundo.
+var _angle_velocity := 0.0
+## Inclinación más grande de los últimos instantes, en radianes. Sirve para que
+## el rebote sea más fuerte si el cursor venía muy rápido.
+var _lean_peak := 0.0
 
 var is_pressed := false:
 	set(value):
@@ -85,7 +116,7 @@ func _notification(what: int) -> void:
 				_hide_player_cursor()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if hide_player_cursor:
 		if not _blank_cursor_installed:
 			_hide_player_cursor()
@@ -94,6 +125,7 @@ func _process(_delta: float) -> void:
 	if follow_mouse:
 		_follow_mouse()
 	is_pressed = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	_update_tilt(delta)
 	_update_trail()
 
 
@@ -116,6 +148,57 @@ func _follow_mouse() -> void:
 func _screen_to_canvas(screen_position: Vector2) -> Vector2:
 	var snapped := screen_position.floor() if pixel_snap else screen_position
 	return get_viewport().get_canvas_transform().affine_inverse() * snapped
+
+
+## Inclina el cursor según su velocidad: se echa hacia el lado del movimiento y
+## vuelve solo al pararse. La inclinación no salta, se acerca al objetivo poco a
+## poco, así que se siente como inercia/fricción.
+func _update_tilt(delta: float) -> void:
+	if not tilt_enabled:
+		rotation = 0.0
+		_angle_velocity = 0.0
+		_lean_peak = 0.0
+		_last_tilt_position = Vector2.INF
+		_smoothed_velocity = Vector2.ZERO
+		return
+	var screen_position := get_global_transform_with_canvas().origin
+	if _last_tilt_position == Vector2.INF or delta <= 0.0:
+		_last_tilt_position = screen_position
+		return
+	# Un frame muy largo (carga, pausa) rompería el muelle: se recorta.
+	var step := minf(delta, 1.0 / 30.0)
+	var velocity := (screen_position - _last_tilt_position) / delta
+	_last_tilt_position = screen_position
+	# Fricción: cada frame se avanza una parte del camino hacia la velocidad real.
+	# Al frenar se avanza más rápido, para que la velocidad baje pronto a cero.
+	var filter := tilt_response
+	if velocity.length() < _smoothed_velocity.length():
+		filter *= tilt_release_speed
+	var weight := 1.0 - exp(-filter * delta)
+	_smoothed_velocity = _smoothed_velocity.lerp(velocity, weight)
+	# El cursor va "tirado" por el movimiento: cuanto más rápido se desplaza,
+	# más se gira. Sin tope: el giro crece con la velocidad.
+	var ratio := _smoothed_velocity.x / tilt_full_speed
+	var target := deg_to_rad(tilt_max_degrees) * ratio
+	# Se guarda el pico de inclinación y baja despacio: así el rebote depende de
+	# lo rápido que venía el cursor, no del ángulo que le queda ahora.
+	_lean_peak = maxf(absf(target), _lean_peak * exp(-1.5 * delta))
+	# Muelle críticamente amortiguado: el giro acelera y frena sin cortes y sin
+	# quedarse oscilando cuando el cursor se para. El regreso a cero usa un
+	# muelle más duro, para que no se quede inclinado un rato largo.
+	var rate := tilt_smoothing
+	# Amortiguamiento del muelle. 2.0 = llega justo al ángulo y se para.
+	var damping := 2.0
+	if absf(target) < absf(rotation):
+		rate *= tilt_release_speed
+		# Al volver el muelle es más blando: se pasa un poco del ángulo normal y
+		# luego se devuelve, que es lo que lo hace ver natural. Cuanto más rápido
+		# venía el cursor, más blando es y más se pasa de largo.
+		var speed_factor := clampf(_lean_peak / deg_to_rad(tilt_max_degrees), 0.0, 1.0)
+		damping *= 1.0 - tilt_release_bounce * speed_factor
+	var accel := (target - rotation) * rate * rate - _angle_velocity * damping * rate
+	_angle_velocity += accel * step
+	rotation += _angle_velocity * step
 
 
 ## Deja una copia del cursor cada [member trail_spacing] píxeles recorridos.

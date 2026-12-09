@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://xj61qw4ua3fk"]
 
 [ext_resource type="Shader" uid="uid://ccr1724cqpc18" path="res://Shaders/CRT.gdshader" id="1_c7oo3"]
+[ext_resource type="Texture2D" uid="uid://sfver8gr802y" path="res://Assets/Sprites/MainMenuUIOpeningAnim.png" id="1_vapy7"]
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="2_sg7ab"]
-[ext_resource type="Texture2D" uid="uid://cehrn35ki7hoo" path="res://Assets/Sprites/MainMenuUI.png" id="3_sg7ab"]
-[ext_resource type="PackedScene" uid="uid://ccxwhh7mwyteu" path="res://Scenes/Cursor/Cursor.tscn" id="4_kpx3y"]
+[ext_resource type="Texture2D" uid="uid://cj3b8vtiwbwyd" path="res://Assets/Sprites/MainMenuUIIdle.png" id="2_vapy7"]
+[ext_resource type="PackedScene" uid="uid://4380mw1jdga2" path="res://Scenes/Cursor/MainMenuCursor.tscn" id="4_kpx3y"]
+[ext_resource type="Texture2D" uid="uid://bysrvcrq74pin" path="res://Assets/Sprites/PlayButton.png" id="5_ua038"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kpx3y"]
 shader = ExtResource("1_c7oo3")
@@ -27,13 +29,104 @@ shader_parameter/glow_falloff = 1.8
 shader_parameter/glow_saturation = 1.1
 shader_parameter/glow_smoothness = 1.0
 shader_parameter/glow_tint = Color(1, 1, 1, 1)
-shader_parameter/vignette_edge = 0.7350000349125
-shader_parameter/vignette_edge_width = 0.1
-shader_parameter/vignette_edge_curve = 0.750000011875
+shader_parameter/vignette_edge = 0.735
+shader_parameter/vignette_edge_width = 0.02700000058398
+shader_parameter/vignette_edge_curve = 0.60000000475
 shader_parameter/vignette_corner = 1.0
-shader_parameter/vignette_corner_curve = 1.80000006175
+shader_parameter/vignette_corner_curve = 4.50000019
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x8ehm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pbefs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eq7ep"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bfgt5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sr1xf"]
+
+[sub_resource type="Animation" id="Animation_fv0xt"]
+resource_name = "IdleAnim"
+length = 1.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IdleAnim:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.7, 0.79999995, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_8qovt"]
+resource_name = "OpeningAnim"
+length = 2.6
+step = 0.035
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OpeningAnim:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.62068963, 0.6534482, 0.68793094, 0.7224138, 0.7568965, 0.7913792, 0.82586205, 0.86034477, 0.8948275, 0.9293103, 0.96379304, 1, 1.0500001, 1.1, 1.15, 1.1999999, 1.25, 1.3000001, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2, 2.05, 2.1000001, 2.15, 2.2000003, 2.25, 2.3000002, 2.3500001, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41]
+}
+
+[sub_resource type="Animation" id="Animation_0hjx5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OpeningAnim:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("IdleAnim:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fv0xt"]
+_data = {
+&"IdleAnim": SubResource("Animation_fv0xt"),
+&"OpeningAnim": SubResource("Animation_8qovt"),
+&"RESET": SubResource("Animation_0hjx5")
+}
 
 [node name="MainMenu" type="Node" unique_id=1380898047]
+
+[node name="OpeningAnim" type="Sprite2D" parent="." unique_id=1878908991]
+scale = Vector2(2, 2)
+texture = ExtResource("1_vapy7")
+centered = false
+hframes = 42
+
+[node name="IdleAnim" type="Sprite2D" parent="." unique_id=833969960]
+scale = Vector2(2, 2)
+texture = ExtResource("2_vapy7")
+centered = false
+hframes = 8
 
 [node name="Shader" type="CanvasLayer" parent="." unique_id=840540869]
 
@@ -57,9 +150,76 @@ mouse_filter = 2
 texture = ExtResource("2_sg7ab")
 expand_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2081709489]
-offset_right = 480.0
-offset_bottom = 270.0
-texture = ExtResource("3_sg7ab")
+[node name="Button" type="Button" parent="." unique_id=1268148181]
+offset_left = 51.0
+offset_top = 168.0
+offset_right = 115.0
+offset_bottom = 232.0
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
 
-[node name="Cursor" parent="." unique_id=1182734090 instance=ExtResource("4_kpx3y")]
+[node name="Button2" type="Button" parent="." unique_id=1712516777]
+offset_left = 129.0
+offset_top = 168.0
+offset_right = 193.0
+offset_bottom = 232.0
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Button3" type="Button" parent="." unique_id=941523749]
+offset_left = 205.0
+offset_top = 168.0
+offset_right = 269.0
+offset_bottom = 232.0
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Button4" type="Button" parent="." unique_id=1075240444]
+offset_left = 283.0
+offset_top = 168.0
+offset_right = 347.0
+offset_bottom = 232.0
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Button5" type="Button" parent="." unique_id=361090759]
+offset_left = 367.0
+offset_top = 168.0
+offset_right = 431.0
+offset_bottom = 232.0
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=31845889]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuCursor" parent="." unique_id=1182734090 instance=ExtResource("4_kpx3y")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=151388665]
+libraries/ = SubResource("AnimationLibrary_fv0xt")
+autoplay = &"OpeningAnim"

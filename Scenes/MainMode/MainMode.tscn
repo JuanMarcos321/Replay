@@ -41,10 +41,10 @@ shader_parameter/glow_saturation = 1.1
 shader_parameter/glow_smoothness = 1.0
 shader_parameter/glow_tint = Color(1, 1, 1, 1)
 shader_parameter/vignette_edge = 0.735
-shader_parameter/vignette_edge_width = 0.1
-shader_parameter/vignette_edge_curve = 0.75
+shader_parameter/vignette_edge_width = 0.027
+shader_parameter/vignette_edge_curve = 0.6
 shader_parameter/vignette_corner = 1.0
-shader_parameter/vignette_corner_curve = 1.8
+shader_parameter/vignette_corner_curve = 4.5
 
 [node name="Main" type="Node" unique_id=1231942823]
 

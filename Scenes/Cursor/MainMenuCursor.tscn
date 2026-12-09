@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://4380mw1jdga2"]
+
+[ext_resource type="Script" uid="uid://pucd3q1yyw6h" path="res://Scenes/Cursor/Cursor.gd" id="2_cursor"]
+[ext_resource type="Texture2D" uid="uid://1gtbstk2vq5p" path="res://Assets/Sprites/MousePointerGoldVersion.png" id="2_t4xvc"]
+
+[node name="MainMenuCursor" type="Node2D"]
+script = ExtResource("2_cursor")
+
+[node name="CursorNormal" type="Sprite2D" parent="."]
+texture = ExtResource("2_t4xvc")
+centered = false
+
+[node name="CursorPressed" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1, 2)
+texture = ExtResource("2_t4xvc")
+centered = false
