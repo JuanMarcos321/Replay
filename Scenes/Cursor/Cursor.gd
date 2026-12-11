@@ -34,6 +34,7 @@ const CURSOR_SHAPES := [
 ## Redondea la posición a la rejilla de píxeles del juego (movimiento píxel a píxel).
 @export var pixel_snap := true
 
+
 ## Deja un rastro de copias del cursor al moverse.
 @export var trail_enabled := true
 ## Píxeles de pantalla que hay que recorrer para dejar una copia nueva del rastro.
@@ -58,11 +59,20 @@ const CURSOR_SHAPES := [
 @export var tilt_smoothing := 8.0
 ## Cuánto más rápido vuelve el cursor a su ángulo normal que el que tarda en
 ## girar. Con 2 el regreso es el doble de rápido que el giro.
-@export var tilt_release_speed := 3.0
+@export var tilt_release_speed := 1.8
+## Cuánto más rápido se olvida la velocidad cuando el ratón se para. Alto = el
+## cursor empieza a devolverse en el acto, aunque el viaje de vuelta sea suave.
+@export var tilt_velocity_release := 5.0
 ## Cuánto se pasa de largo al volver (0 = nada, 1 = se pasa bastante). El cursor
 ## pasa un poco del ángulo normal y luego se devuelve. El rebote crece con la
 ## velocidad: si te moviste poco, rebota poco.
-@export_range(0.0, 0.9) var tilt_release_bounce := 0.55
+@export_range(0.0, 0.9) var tilt_release_bounce := 0.6
+## Por debajo de estos grados el regreso se va frenando poco a poco, para que el
+## giro no termine de golpe. Más alto = el cursor se posa más despacio.
+@export var tilt_release_soft_degrees := 4.0
+## Grados de inclinación a partir de los cuales el rebote ya es el máximo. Más
+## bajo = rebota con movimientos más suaves.
+@export var tilt_bounce_full_degrees := 4.0
 
 @onready var _normal: Sprite2D = $CursorNormal
 @onready var _pressed: Sprite2D = $CursorPressed
@@ -85,6 +95,9 @@ var _angle_velocity := 0.0
 ## Inclinación más grande de los últimos instantes, en radianes. Sirve para que
 ## el rebote sea más fuerte si el cursor venía muy rápido.
 var _lean_peak := 0.0
+## Signo de la inclinación cuando empezó a volver a cero. Sirve para saber si ya
+## se pasó de largo y no dejar que se pase una segunda vez.
+var _release_sign := 0.0
 
 var is_pressed := false:
 	set(value):
@@ -158,6 +171,7 @@ func _update_tilt(delta: float) -> void:
 		rotation = 0.0
 		_angle_velocity = 0.0
 		_lean_peak = 0.0
+		_release_sign = 0.0
 		_last_tilt_position = Vector2.INF
 		_smoothed_velocity = Vector2.ZERO
 		return
@@ -173,7 +187,7 @@ func _update_tilt(delta: float) -> void:
 	# Al frenar se avanza más rápido, para que la velocidad baje pronto a cero.
 	var filter := tilt_response
 	if velocity.length() < _smoothed_velocity.length():
-		filter *= tilt_release_speed
+		filter *= tilt_velocity_release
 	var weight := 1.0 - exp(-filter * delta)
 	_smoothed_velocity = _smoothed_velocity.lerp(velocity, weight)
 	# El cursor va "tirado" por el movimiento: cuanto más rápido se desplaza,
@@ -190,12 +204,27 @@ func _update_tilt(delta: float) -> void:
 	# Amortiguamiento del muelle. 2.0 = llega justo al ángulo y se para.
 	var damping := 2.0
 	if absf(target) < absf(rotation):
-		rate *= tilt_release_speed
-		# Al volver el muelle es más blando: se pasa un poco del ángulo normal y
-		# luego se devuelve, que es lo que lo hace ver natural. Cuanto más rápido
-		# venía el cursor, más blando es y más se pasa de largo.
-		var speed_factor := clampf(_lean_peak / deg_to_rad(tilt_max_degrees), 0.0, 1.0)
-		damping *= 1.0 - tilt_release_bounce * speed_factor
+		# Se guarda hacia qué lado estaba inclinado al empezar a volver.
+		if _release_sign == 0.0:
+			_release_sign = signf(rotation)
+		# Lejos del ángulo normal el regreso es rápido; cerca de él se va
+		# frenando, así el giro termina suave y no de golpe.
+		var closeness := clampf(absf(rotation) / deg_to_rad(maxf(tilt_release_soft_degrees, 0.001)), 0.0, 1.0)
+		rate *= lerpf(1.0, tilt_release_speed, closeness)
+		var coming_home := _release_sign != 0.0 and signf(rotation) == -_release_sign \
+				and rotation * _angle_velocity < 0.0
+		if coming_home:
+			# Ya dio el único rebote y ahora vuelve: el muelle se pone justo en el
+			# punto en el que llega a cero sin pasarse, pero sin frenar de golpe.
+			damping = 2.0
+		else:
+			# Al volver el muelle es más blando: se pasa un poco del ángulo normal
+			# y luego se devuelve, que es lo que lo hace ver natural. Cuanto más
+			# rápido venía el cursor, más blando es y más se pasa de largo.
+			var speed_factor := clampf(_lean_peak / deg_to_rad(maxf(tilt_bounce_full_degrees, 0.001)), 0.0, 1.0)
+			damping *= 1.0 - tilt_release_bounce * speed_factor
+	else:
+		_release_sign = 0.0
 	var accel := (target - rotation) * rate * rate - _angle_velocity * damping * rate
 	_angle_velocity += accel * step
 	rotation += _angle_velocity * step

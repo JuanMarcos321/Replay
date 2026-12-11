@@ -5,7 +5,61 @@
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="2_sg7ab"]
 [ext_resource type="Texture2D" uid="uid://cj3b8vtiwbwyd" path="res://Assets/Sprites/MainMenuUIIdle.png" id="2_vapy7"]
 [ext_resource type="PackedScene" uid="uid://4380mw1jdga2" path="res://Scenes/Cursor/MainMenuCursor.tscn" id="4_kpx3y"]
+[ext_resource type="Texture2D" uid="uid://cvectkvphhoc3" path="res://Assets/Sprites/Options Button.png" id="5_0hjx5"]
+[ext_resource type="Texture2D" uid="uid://xupnhk6betl2" path="res://Assets/Sprites/PlayButtonPressed.png" id="5_fv0xt"]
 [ext_resource type="Texture2D" uid="uid://bysrvcrq74pin" path="res://Assets/Sprites/PlayButton.png" id="5_ua038"]
+[ext_resource type="Script" uid="uid://bakilbkwyikbd" path="res://Scenes/MainMenu/MainMenuButtons.gd" id="6_btnhold"]
+[ext_resource type="Texture2D" uid="uid://cquncxjxb30kw" path="res://Assets/Sprites/PlayButtonHover.png" id="6_sng02"]
+[ext_resource type="Texture2D" uid="uid://cekuugijm45jf" path="res://Assets/Sprites/Options Button Pressed.png" id="8_56wdt"]
+[ext_resource type="Texture2D" uid="uid://dgbxwet5qu1t1" path="res://Assets/Sprites/Options Button Hover.png" id="9_k2pwb"]
+[ext_resource type="Texture2D" uid="uid://bepec28yuys0y" path="res://Assets/Sprites/Shop Button.png" id="10_k2pwb"]
+[ext_resource type="Texture2D" uid="uid://j0342g7mcx7i" path="res://Assets/Sprites/Shop Button Pressed.png" id="11_gkjg1"]
+[ext_resource type="Texture2D" uid="uid://c5mcimt6gs2jk" path="res://Assets/Sprites/Shop Button Hover.png" id="12_ee4eu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0hjx5"]
+texture = ExtResource("5_ua038")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sng02"]
+texture = ExtResource("5_fv0xt")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lic31"]
+texture = ExtResource("6_sng02")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bfgt5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sr1xf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fv0xt"]
+texture = ExtResource("5_0hjx5")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_56wdt"]
+texture = ExtResource("8_56wdt")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ah1a3"]
+texture = ExtResource("9_k2pwb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k2pwb"]
+texture = ExtResource("10_k2pwb")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gkjg1"]
+texture = ExtResource("11_gkjg1")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ee4eu"]
+texture = ExtResource("12_ee4eu")
+texture_margin_left = 32.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x8ehm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pbefs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eq7ep"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kpx3y"]
 shader = ExtResource("1_c7oo3")
@@ -34,16 +88,6 @@ shader_parameter/vignette_edge_width = 0.02700000058398
 shader_parameter/vignette_edge_curve = 0.60000000475
 shader_parameter/vignette_corner = 1.0
 shader_parameter/vignette_corner_curve = 4.50000019
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x8ehm"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pbefs"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eq7ep"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bfgt5"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sr1xf"]
 
 [sub_resource type="Animation" id="Animation_fv0xt"]
 resource_name = "IdleAnim"
@@ -123,10 +167,71 @@ centered = false
 hframes = 42
 
 [node name="IdleAnim" type="Sprite2D" parent="." unique_id=833969960]
+visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("2_vapy7")
 centered = false
 hframes = 8
+
+[node name="ButtonsContainer" type="Control" parent="." unique_id=2034517692]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_btnhold")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ButtonsContainer" unique_id=162557915]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 35.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Play Button" type="Button" parent="ButtonsContainer/HBoxContainer" unique_id=1268148181]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_0hjx5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sng02")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lic31")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Options Button" type="Button" parent="ButtonsContainer/HBoxContainer" unique_id=1100920674]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_fv0xt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_56wdt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ah1a3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Shop Button" type="Button" parent="ButtonsContainer/HBoxContainer" unique_id=1908577114]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_k2pwb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gkjg1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ee4eu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Statistics Button" type="Button" parent="ButtonsContainer/HBoxContainer" unique_id=1562570988]
+layout_mode = 2
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
+
+[node name="Exit Button" type="Button" parent="ButtonsContainer/HBoxContainer" unique_id=741121430]
+layout_mode = 2
+theme_override_icons/icon = ExtResource("5_ua038")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
 
 [node name="Shader" type="CanvasLayer" parent="." unique_id=840540869]
 
@@ -150,75 +255,8 @@ mouse_filter = 2
 texture = ExtResource("2_sg7ab")
 expand_mode = 1
 
-[node name="Button" type="Button" parent="." unique_id=1268148181]
-offset_left = 51.0
-offset_top = 168.0
-offset_right = 115.0
-offset_bottom = 232.0
-theme_override_icons/icon = ExtResource("5_ua038")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
-
-[node name="Button2" type="Button" parent="." unique_id=1712516777]
-offset_left = 129.0
-offset_top = 168.0
-offset_right = 193.0
-offset_bottom = 232.0
-theme_override_icons/icon = ExtResource("5_ua038")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
-
-[node name="Button3" type="Button" parent="." unique_id=941523749]
-offset_left = 205.0
-offset_top = 168.0
-offset_right = 269.0
-offset_bottom = 232.0
-theme_override_icons/icon = ExtResource("5_ua038")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
-
-[node name="Button4" type="Button" parent="." unique_id=1075240444]
-offset_left = 283.0
-offset_top = 168.0
-offset_right = 347.0
-offset_bottom = 232.0
-theme_override_icons/icon = ExtResource("5_ua038")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
-
-[node name="Button5" type="Button" parent="." unique_id=361090759]
-offset_left = 367.0
-offset_top = 168.0
-offset_right = 431.0
-offset_bottom = 232.0
-theme_override_icons/icon = ExtResource("5_ua038")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_x8ehm")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pbefs")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_eq7ep")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_bfgt5")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_sr1xf")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=31845889]
-self_modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="MainMenuCursor" parent="." unique_id=1182734090 instance=ExtResource("4_kpx3y")]
+z_index = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=151388665]
 libraries/ = SubResource("AnimationLibrary_fv0xt")
