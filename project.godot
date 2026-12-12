@@ -15,6 +15,10 @@ run/main_scene="uid://u2leoc06v2ia"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://boupib3s2fcui"
 
+[autoload]
+
+FluctuationsManager="*res://Scenes/Fluctuations/FluctuationsManager.gd"
+
 [display]
 
 window/size/viewport_width=480

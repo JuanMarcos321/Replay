@@ -108,6 +108,7 @@ var is_pressed := false:
 
 
 func _ready() -> void:
+	add_to_group("Cursor")
 	if hide_player_cursor:
 		_hide_player_cursor()
 	# Arranca ya en la posición del puntero para no aparecer un frame en el origen.

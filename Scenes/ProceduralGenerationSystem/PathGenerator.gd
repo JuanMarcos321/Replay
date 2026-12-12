@@ -126,6 +126,10 @@ var celdas_ancho: Dictionary = {}
 var pos_inicio_tile := Vector2i.ZERO
 var pos_fin_tile := Vector2i.ZERO
 
+## Contador de niveles generados. Los fluctuadores lo usan para no tocar el
+## nivel nuevo con datos del nivel viejo.
+var generacion := 0
+
 var _rng := RandomNumberGenerator.new()
 var _fuente_tiles := -1
 var ancho_actual_racha: int = -1
@@ -166,6 +170,7 @@ func generar() -> void:
 	else:
 		_rng.randomize()
 	_limpiar()
+	generacion += 1
 
 	corridor_width = _calc_ancho(nivel)
 	room_radio = 2
@@ -720,6 +725,21 @@ func _get_tile_para_celda(celda: Vector2i) -> Vector2i:
 	if not celdas_camino.has(celda + Vector2i(1, 1)): return Vector2i(3, 1)
 
 	return Vector2i(1, 1)
+
+
+## Repinta una celda con el tile de autotiling que le toca ahora mismo, o la
+## borra si ya no es camino. Se usa cuando un fluctuador quita o devuelve celdas.
+func refrescar_celda(celda: Vector2i) -> void:
+	if celdas_camino.has(celda):
+		_caminos.set_cell(celda, _fuente_tiles, _get_tile_para_celda(celda))
+	else:
+		_caminos.erase_cell(celda)
+
+
+## Borra el dibujo de una celda sin recalcular las de alrededor: las celdas
+## vecinas conservan su autotile (Falling Tiles las usa así).
+func borrar_celda(celda: Vector2i) -> void:
+	_caminos.erase_cell(celda)
 
 
 ## Pone las marcas de entrada y salida en su sala, por encima del camino.
