@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
-uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
+// filter_linear_mipmap: necesario para textureLod (glow liso, sin ruido)
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 
 // Barrido CRT
 uniform float roll_strength : hint_range(0.0, 0.2) = 0.03;
@@ -8,32 +9,30 @@ uniform float roll_strength : hint_range(0.0, 0.2) = 0.03;
 // ---- CONTROLES DE HALATION / LUZ SUTIL ----
 group_uniforms Soft_Light_Glow;
 uniform bool glow_enabled = true;
-uniform float glow_intensity : hint_range(0.0, 0.5, 0.002) = 0.06;
+uniform float glow_intensity : hint_range(0.0, 1.0, 0.002) = 0.5;
 uniform float glow_threshold : hint_range(0.0, 1.0, 0.01) = 0.45;
 uniform float glow_soft_knee : hint_range(0.01, 0.5, 0.01) = 0.2;
-uniform float glow_radius : hint_range(1.0, 100.0, 0.5) = 12.0;
+uniform float glow_radius : hint_range(1.0, 100.0, 0.5) = 100.0;   // en píxeles, igual que antes
 uniform float glow_falloff : hint_range(0.5, 4.0, 0.1) = 1.8;
-uniform float glow_saturation : hint_range(0.0, 2.5, 0.05) = 1.4;
-uniform float glow_smoothness : hint_range(0.0, 1.0, 0.05) = 1.0; // evita bandas escalonadas
+uniform float glow_saturation : hint_range(0.0, 2.5, 0.05) = 1.1;
+uniform float glow_blur : hint_range(0.3, 1.5, 0.05) = 0.7;        // mayor = más fundido (más borroso)
 uniform vec3 glow_tint : source_color = vec3(1.0, 1.0, 1.0);
 group_uniforms;
 
 // Grano animado (cambia en el sitio, no se desplaza)
-uniform float grain_strength : hint_range(0.0, 0.5) = 0.07;
-uniform float grain_size : hint_range(1.0, 6.0, 1.0) = 2.0;
+uniform float grain_strength : hint_range(0.0, 0.5) = 0.03;
+uniform float grain_size : hint_range(1.0, 6.0, 1.0) = 6.0;
 uniform float grain_fps : hint_range(1.0, 60.0) = 24.0;
 uniform float grain_color : hint_range(0.0, 1.0) = 0.1;
 uniform float grain_midtone_bias : hint_range(0.0, 1.0) = 0.6;
 
 // ---- VIÑETA ----
 group_uniforms Vignette;
-// Marco de bordes (cuadrado y uniforme)
 uniform float vignette_edge : hint_range(0.0, 1.0) = 0.735;
-uniform float vignette_edge_width : hint_range(0.01, 0.5) = 0.027;   // grosor, fracción de la altura
-uniform float vignette_edge_curve : hint_range(0.5, 4.0) = 0.6;     // mayor = más pegado al borde
-// Oscurecimiento radial (redondea las esquinas)
-uniform float vignette_corner : hint_range(0.0, 1.0) = 1;
-uniform float vignette_corner_curve : hint_range(0.5, 6.0) = 4.5;   // mayor = más concentrado en esquinas
+uniform float vignette_edge_width : hint_range(0.01, 0.5) = 0.027;
+uniform float vignette_edge_curve : hint_range(0.5, 4.0) = 0.6;
+uniform float vignette_corner : hint_range(0.0, 1.0) = 1.0;
+uniform float vignette_corner_curve : hint_range(0.5, 6.0) = 4.5;
 group_uniforms;
 
 // Color y efectos
@@ -41,7 +40,7 @@ uniform int aberration_px : hint_range(0, 4) = 0;
 uniform float noise_strength : hint_range(0.0, 0.2) = 0.0;
 uniform float flicker : hint_range(0.0, 0.1) = 0.005;
 uniform vec3 tint : source_color = vec3(0.95, 1.0, 1.05);
-uniform float contrast : hint_range(0.5, 1.5) = 1;
+uniform float contrast : hint_range(0.5, 1.5) = 1.0;
 
 // Hash 3D estable: (x, y, cuadro) -> valor aleatorio
 float hash13(vec3 p3) {
@@ -50,16 +49,9 @@ float hash13(vec3 p3) {
 	return fract((p3.x + p3.y) * p3.z);
 }
 
-// Ruido espacial estable (no parpadea entre frames, rompe los escalones de distancia)
-float spatial_hash(vec2 p) {
-	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-	p3 += dot(p3, p3.yzx + 33.33);
-	return fract((p3.x + p3.y) * p3.z);
-}
-
-// Extrae la luz conservando el color real del píxel sin blanquearlo
-vec3 extract_bright(vec2 sample_uv) {
-	vec3 c = texture(screen_tex, clamp(sample_uv, vec2(0.0), vec2(1.0))).rgb;
+// Extrae la luz conservando el color real, leyendo un mip ya desenfocado
+vec3 extract_bright(vec2 sample_uv, float lod) {
+	vec3 c = textureLod(screen_tex, clamp(sample_uv, vec2(0.0), vec2(1.0)), lod).rgb;
 	float peak = max(c.r, max(c.g, c.b));
 	float mask = smoothstep(glow_threshold - glow_soft_knee, glow_threshold + glow_soft_knee, peak);
 
@@ -77,7 +69,7 @@ void fragment() {
 	vec2 offs = SCREEN_UV - 0.5;
 	vec2 uv = SCREEN_UV;
 
-	// Lectura exacta de píxeles (mantiene la nitidez total del pixel art)
+	// Lectura exacta de píxeles (nitidez total del pixel art)
 	ivec2 ip = ivec2(FRAGCOORD.xy);
 	ivec2 maxp = ivec2(res) - ivec2(1);
 
@@ -86,35 +78,32 @@ void fragment() {
 	col.g = texelFetch(screen_tex, ip, 0).g;
 	col.b = texelFetch(screen_tex, clamp(ip - ivec2(aberration_px, 0), ivec2(0), maxp), 0).b;
 
-	// ---- SOFT LIGHT GLOW / HALATION CONTINUO (sin escalones) ----
+	// ---- GLOW CON MIPMAPS (sin jitter, sin granulado) ----
 	if (glow_enabled && glow_intensity > 0.0) {
-		vec3 halo = vec3(0.0);
-		float total_weight = 0.0;
-
-		// Desplazamiento continuo por píxel para fundir los anillos sin parpadeo temporal
-		float jitter_dist = (spatial_hash(FRAGCOORD.xy) - 0.5) * glow_smoothness;
-		float jitter_angle = spatial_hash(FRAGCOORD.xy + vec2(73.1, 29.7)) * 6.2831853 * glow_smoothness;
+		// Muestra central, ligeramente suavizada
+		vec3 halo = extract_bright(uv, log2(max(glow_radius * 0.1 * glow_blur, 1.0)));
+		float total_weight = 1.0;
 
 		const vec2 dirs[8] = vec2[](
 			vec2(1.0, 0.0), vec2(0.7071, 0.7071), vec2(0.0, 1.0), vec2(-0.7071, 0.7071),
 			vec2(-1.0, 0.0), vec2(-0.7071, -0.7071), vec2(0.0, -1.0), vec2(0.7071, -0.7071)
 		);
 
-		// 4 anillos continuos con jitter espacial
 		for (int ring = 1; ring <= 4; ring++) {
-			float raw_t = (float(ring) - 0.5 + jitter_dist) / 4.0;
-			float t = clamp(raw_t, 0.02, 1.0);
+			float t = float(ring) / 4.0;
 			float dist = glow_radius * t;
+			// Más lejos = mip más borroso, así las muestras se solapan y se funden
+			float lod = log2(max(dist * glow_blur, 1.0));
 			float weight = pow(1.0 - t * 0.8, glow_falloff);
 
-			float angle_offset = float(ring) * 0.3927 + jitter_angle;
+			float angle_offset = float(ring) * 0.3927;   // rotación fija por anillo, sin ruido
 			float ca = cos(angle_offset);
 			float sa = sin(angle_offset);
 
 			for (int i = 0; i < 8; i++) {
 				vec2 d = dirs[i];
 				vec2 rot_d = vec2(d.x * ca - d.y * sa, d.x * sa + d.y * ca);
-				halo += extract_bright(uv + rot_d * px * dist) * weight;
+				halo += extract_bright(uv + rot_d * px * dist, lod) * weight;
 				total_weight += weight;
 			}
 		}
@@ -153,7 +142,6 @@ void fragment() {
 	col *= tint;
 
 	// ---- VIÑETA: marco cuadrado + esquinas redondeadas ----
-	// 1) Marco de bordes: distancia al borde más cercano (igual grosor en los 4 lados)
 	float edge_px = min(
 		min(uv.x * res.x, (1.0 - uv.x) * res.x),
 		min(uv.y * res.y, (1.0 - uv.y) * res.y)
@@ -162,11 +150,9 @@ void fragment() {
 	float edge_t = pow(smoothstep(0.0, vignette_edge_width, edge_dist), vignette_edge_curve);
 	float edge_dark = vignette_edge * (1.0 - edge_t);
 
-	// 2) Oscurecimiento radial: se concentra en las esquinas
-	float corner_t = clamp(dot(offs, offs) * 2.0, 0.0, 1.0);   // 0 en el centro, 1 en las esquinas
+	float corner_t = clamp(dot(offs, offs) * 2.0, 0.0, 1.0);
 	float corner_dark = vignette_corner * pow(corner_t, vignette_corner_curve);
 
-	// Se combinan multiplicando: las esquinas reciben ambos efectos
 	col *= (1.0 - edge_dark) * (1.0 - corner_dark);
 
 	COLOR = vec4(clamp(col, 0.0, 1.0), 1.0);
