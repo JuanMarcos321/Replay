@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://xqenowk213pt" path="res://Assets/Sprites/CRT Lines.png" id="3_8pkfb"]
 [ext_resource type="PackedScene" uid="uid://ccxwhh7mwyteu" path="res://Scenes/Cursor/Cursor.tscn" id="4_rqcyw"]
 [ext_resource type="Shader" uid="uid://dwiw310aunp3v" path="res://Shaders/DeathGlitch.gdshader" id="5_glitc"]
+[ext_resource type="Texture2D" uid="uid://egg40831dtn6" path="res://Assets/Sprites/Prueba mano-Sheet.png" id="6_ob1o0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_glitc"]
 shader = ExtResource("5_glitc")
@@ -94,3 +95,10 @@ mouse_filter = 2
 color = Color(1, 0.1, 0.1, 0)
 
 [node name="Cursor" parent="." unique_id=1182734090 instance=ExtResource("4_rqcyw")]
+
+[node name="PruebaManoSheet" type="Sprite2D" parent="." unique_id=1036931141]
+position = Vector2(2, -73)
+rotation = 3.1415927
+scale = Vector2(2, 2)
+texture = ExtResource("6_ob1o0")
+hframes = 3
