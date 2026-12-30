@@ -13,7 +13,7 @@ config_version=5
 config/name="Gamblet"
 run/main_scene="uid://u2leoc06v2ia"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="uid://boupib3s2fcui"
+config/icon="uid://dl8bs24pjw3vt"
 
 [autoload]
 
